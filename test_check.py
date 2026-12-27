@@ -4,6 +4,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from check import compare, main
 
@@ -142,12 +143,13 @@ class PullRequest(unittest.TestCase):
             git("branch", "base")
             write("docs/es/one.mdx", "mint desarrollo")
             git("commit", "-qam", "translate")
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                code = main([os.path.join(root, "docs"), "--base", "base"])
-            self.assertEqual(code, 1)
-            self.assertIn("es/one.mdx:2", out.getvalue())
-            self.assertNotIn("es/two.mdx", out.getvalue())
+            for in_actions, place in (("", "es/one.mdx:2"), ("true", "es/one.mdx,line=2::")):
+                out = io.StringIO()
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": in_actions}), contextlib.redirect_stdout(out):
+                    code = main([os.path.join(root, "docs"), "--base", "base"])
+                self.assertEqual(code, 1)
+                self.assertIn(place, out.getvalue())
+                self.assertNotIn("es/two.mdx", out.getvalue())
 
 
 if __name__ == "__main__":
