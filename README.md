@@ -1,8 +1,8 @@
 # mint-code-check
 
-[![Demo of mint-code-check finding 15 of 924 translated pages with different code](docs/demo.gif)](docs/demo.mp4)
+[![Demo of mint-code-check finding 15 of 924 translated pages with different code](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/mint-code-check@b895250eb3/docs/demo.mp4)
 
-[Watch the demo with sound](docs/demo.mp4). Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/mint-code-check@b895250eb3/docs/demo.mp4). Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
 
 A translated docs page should keep the same code as the English page. Comments, labels and sentences can change. Commands, keys, values, URLs and identifiers should not.
 
