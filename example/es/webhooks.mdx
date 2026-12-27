@@ -1,0 +1,23 @@
+---
+title: Recibir webhooks
+---
+
+Comprueba la firma antes de confiar en una solicitud.
+
+```python
+def handle(request):
+    body = request.get_data()
+    signature = request.headers["X-Signature"]  # Se envía con cada solicitud
+    verify(body, signature)  # Bloquea solicitudes falsas
+    return save(json.loads(body))
+```
+
+Luego configura la dirección que recibe los eventos.
+
+```json
+{
+  "name": "Pedidos",
+  "url": "https://example.com/webhooks",
+  "retries": 3
+}
+```
