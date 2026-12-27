@@ -2,13 +2,13 @@
 title: Recibir webhooks
 ---
 
-Comprueba la firma antes de confiar en una solicitud.
+Verifica la firma antes de confiar en una solicitud.
 
 ```python
 def handle(request):
     body = request.get_data()
     signature = request.headers["X-Signature"]  # Se envía con cada solicitud
-    verify(body, signature)  # Bloquea solicitudes falsas
+    verify(body, signature)  # Detiene las solicitudes falsas
     return save(json.loads(body))
 ```
 
