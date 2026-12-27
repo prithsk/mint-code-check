@@ -44,7 +44,7 @@ jobs:
       - uses: prithsk/mint-code-check@main
 ```
 
-On a pull request it only checks the translated pages that the pull request changes. Each problem shows up as an annotation on the changed file, and the job fails.
+[This pull request](https://github.com/prithsk/mint-code-check/pull/1) shows it running. On a pull request it only checks the translated pages that the pull request changes. Each problem shows up as an annotation on the changed file, and the job fails.
 
 Set `docs-path` when the docs live in a folder, and `locales` when the language folders have unusual names.
 
